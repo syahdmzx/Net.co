@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MOVSITE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#080808;
+    color:white;
+    min-height:100vh;
+}
+
+/* LOGIN */
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.loginBox{
+    width:90%;
+    max-width:380px;
+    background:rgba(15,15,15,.9);
+    padding:40px 30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.7);
+}
+
+.logo{
+    font-size:42px;
+    letter-spacing:5px;
+    color:#00d2ff;
+    margin-bottom:30px;
+}
+
+.loginBox h2{
+    margin-bottom:25px;
+}
+
+.loginBox input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    background:#242424;
+    color:white;
+    border:1px solid #333;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#00d2ff;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.85;
+}
+
+#error{
+    color:#ff5555;
+    margin-top:15px;
+    display:none;
+}
+
+/* PROFILE */
+#profilePage{
+    display:none;
+    min-height:100vh;
+    padding:50px 20px;
+    text-align:center;
+}
+
+.profileTitle{
+    font-size:32px;
+    margin-bottom:40px;
+}
+
+.profiles{
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:30px;
+}
+
+.profile{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.profile:hover{
+    transform:scale(1.08);
+}
+
+.avatar{
+    width:110px;
+    height:110px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+    box-shadow:0 0 25px rgba(0,210,255,.25);
+}
+
+.profileName{
+    margin-top:12px;
+    color:#ddd;
+}
+
+.logout{
+    margin-top:50px;
+    width:180px;
+    background:#222;
+    color:white;
+}
+
+/* HOME */
+#homePage{
+    display:none;
+    min-height:100vh;
+}
+
+.navbar{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    background:#0d0d0d;
+}
+
+.navLogo{
+    color:#00d2ff;
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.navProfile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+.smallAvatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#00d2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero{
+    min-height:450px;
+    padding:80px 8%;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(90deg,#080808 10%,rgba(8,8,8,.6),rgba(8,8,8,.1)),
+    url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.heroContent{
+    max-width:500px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#ccc;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.watchBtn{
+    width:150px;
+}
+
+.section{
+    padding:35px 5%;
+}
+
+.section h2{
+    margin-bottom:20px;
+}
+
+.movies{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+}
+
+.movie{
+    min-width:160px;
+    height:230px;
+    border-radius:12px;
+    background-size:cover;
+    background-position:center;
+    transition:.3s;
+}
+
+.movie:hover{
+    transform:scale(1.05);
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .profiles{
+        grid-template-columns:repeat(2,1fr);
+        gap:30px 15px;
+    }
+
+    .avatar{
+        width:85px;
+        height:85px;
+        font-size:35px;
+    }
+
+    .hero{
+        min-height:400px;
+        padding:50px 7%;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .movie{
+        min-width:130px;
+        height:190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+
+    <div class="loginBox">
+
+        <div class="logo">MOVSITE</div>
+
+        <h2>Sign In</h2>
+
+        <input
+        type="password"
+        id="password"
+        placeholder="Enter password">
+
+        <button onclick="login()">CONTINUE</button>
+
+        <div id="error">
+        Password tidak betul
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PROFILE -->
+<div id="profilePage">
+
+    <div class="logo">MOVSITE</div>
+
+    <div class="profileTitle">
+        Who's watching?
+    </div>
+
+    <div class="profiles">
+
+        <div class="profile" onclick="selectProfile('Adam','🦁')">
+            <div class="avatar">🦁</div>
+            <div class="profileName">Adam</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Ali','🐼')">
+            <div class="avatar">🐼</div>
+            <div class="profileName">Ali</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Aiman','🐯')">
+            <div class="avatar">🐯</div>
+            <div class="profileName">Aiman</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Amir','🦊')">
+            <div class="avatar">🦊</div>
+            <div class="profileName">Amir</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Haziq','🐸')">
+            <div class="avatar">🐸</div>
+            <div class="profileName">Haziq</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Danial','🐨')">
+            <div class="avatar">🐨</div>
+            <div class="profileName">Danial</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Faris','🐵')">
+            <div class="avatar">🐵</div>
+            <div class="profileName">Faris</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Hakim','🐻')">
+            <div class="avatar">🐻</div>
+            <div class="profileName">Hakim</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Irfan','🐰')">
+            <div class="avatar">🐰</div>
+            <div class="profileName">Irfan</div>
+        </div>
+
+        <div class="profile" onclick="selectProfile('Zack','🐺')">
+            <div class="avatar">🐺</div>
+            <div class="profileName">Zack</div>
+        </div>
+
+    </div>
+
+    <button class="logout" onclick="logout()">
+    LOG OUT
+    </button>
+
+</div>
+
+
+<!-- HOME -->
+<div id="homePage">
+
+    <div class="navbar">
+
+        <div class="navLogo">
+        MOVSITE
+        </div>
+
+        <div class="navProfile" onclick="switchProfile()">
+
+            <div class="smallAvatar" id="userAvatar">
+            🦁
+            </div>
+
+            <span id="userName">
+            Adam
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero">
+
+        <div class="heroContent">
+
+            <h1>Welcome to MOVSITE</h1>
+
+            <p>
+            Selamat datang ke MOVSITE.
+            Nikmati pengalaman menonton dalam
+            suasana gelap yang moden.
+            </p>
+
+            <button class="watchBtn">
+            WATCH NOW
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2>Featured</h2>
+
+        <div class="movies">
+
+            <div class="movie"
+            style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=80')">
+            </div>
+
+            <div class="movie"
+            style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=500&q=80')">
+            </div>
+
+            <div class="movie"
+            style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=500&q=80')">
+            </div>
+
+            <div class="movie"
+            style="background-image:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=500&q=80')">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const PASSWORD = "123456";
+
+function login(){
+
+    const password =
+    document.getElementById("password").value;
+
+    if(password === PASSWORD){
+
+        document.getElementById("loginPage").style.display="none";
+
+        document.getElementById("profilePage").style.display="block";
+
+    }else{
+
+        document.getElementById("error").style.display="block";
+
+    }
+
+}
+
+function selectProfile(name,avatar){
+
+    document.getElementById("profilePage").style.display="none";
+
+    document.getElementById("homePage").style.display="block";
+
+    document.getElementById("userName").innerText=name;
+
+    document.getElementById("userAvatar").innerText=avatar;
+
+}
+
+function switchProfile(){
+
+    document.getElementById("homePage").style.display="none";
+
+    document.getElementById("profilePage").style.display="block";
+
+}
+
+function logout(){
+
+    document.getElementById("profilePage").style.display="none";
+
+    document.getElementById("loginPage").style.display="flex";
+
+    document.getElementById("password").value="";
+
+}
+
+</script>
+
+</body>
+</html>
